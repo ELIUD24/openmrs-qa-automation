@@ -1,0 +1,5 @@
+$kind: http-request
+name: Session
+order: 1000
+url: '{{vault:baseUrl}}/ws/rest/v1/session'
+method: GET

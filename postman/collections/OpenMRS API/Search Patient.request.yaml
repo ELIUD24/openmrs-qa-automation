@@ -1,0 +1,10 @@
+$kind: http-request
+name: Search Patient
+order: 2000
+url: '{{vault:baseUrl}}/ws/rest/v1/patient?q=John&v=full'
+method: GET
+queryParams:
+  - key: q
+    value: John
+  - key: v
+    value: full
