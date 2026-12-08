@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: c4d1e6b3-a270-4277-bd9c-12fca25ca403
+
+cloudResources:
+  collections:
+    ../postman/collections/OpenMRS API: 6a1e84c7-471b-4f1b-84f8-3e9db798c798
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

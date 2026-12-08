@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/ws/fhir2/R4/Patient?name=Eliud "
+method: GET
+queryParams:
+  name: "Eliud "
+auth:
+  type: basic
+  credentials:
+    username: "{{username}}"
+    password: "{{password}}"
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Status code is 200",() => {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Respone time is less than 2s",() => {
+          pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+
+      pm.test("Resource type is Bundle", function () {
+          const response = pm.response.json();
+          pm.expect(response.resourceType).to.equal("Bundle");
+      });
+    language: text/javascript
+order: 4000

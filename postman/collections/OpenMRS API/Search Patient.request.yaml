@@ -1,0 +1,35 @@
+$kind: http-request
+url: "{{baseUrl}}/ws/rest/v1/patient?q=John &v=full"
+method: GET
+headers:
+  "": ""
+queryParams:
+  q: "John "
+  v: full
+auth:
+  type: basic
+  credentials:
+    username: "{{username}}"
+    password: "{{password}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200",() => {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Respone time is less than 2s",() => {
+          pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+
+      pm.test("Results is an array of patients with UUIDs", () => {
+        const body = pm.response.json();
+        pm.expect(body.results).to.be.an("array");
+        pm.expect(body.results[0].uuid).to.be.a("string");
+      });
+
+      const body = pm.response.json();
+      pm.collectionVariables.set("patientUuid", body.results[0].uuid);
+    language: text/javascript
+examples: ./.resources/Search Patient.resources/examples
+order: 2000

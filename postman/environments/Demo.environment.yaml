@@ -1,0 +1,10 @@
+name: Demo
+values:
+  - key: baseUrl
+    secret: true
+  - key: password
+    secret: true
+  - key: username
+    secret: true
+  - key: openmrsId
+    value: ''
