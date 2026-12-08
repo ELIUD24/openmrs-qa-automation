@@ -1,5 +1,23 @@
 $kind: http-request
-name: Session
-order: 1000
-url: '{{vault:baseUrl}}/ws/rest/v1/session'
+url: "{{baseUrl}}/ws/rest/v1/session"
 method: GET
+auth:
+  type: basic
+  credentials:
+    username: "{{username}}"
+    password: "{{password}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200",() => {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Respone time is less than 2s",() => {
+          pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+      pm.test("User is authenticated", () => {
+        pm.expect(pm.response.json().authenticated).to.eql(true);
+      });
+    language: text/javascript
+order: 1000

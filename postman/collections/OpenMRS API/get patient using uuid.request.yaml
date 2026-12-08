@@ -1,0 +1,32 @@
+$kind: http-request
+url: "{{baseUrl}}/ws/rest/v1/patient/{{patientUuid}}"
+method: GET
+auth:
+  type: basic
+  credentials:
+    username: "{{username}}"
+    password: "{{password}}"
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Status code is 200",() => {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Respone time is less than 2s",() => {
+          pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+
+      pm.test("UUID is a string", function () {
+          const response = pm.response.json();
+          pm.expect(response.uuid).to.exist;
+          pm.expect(response.uuid).to.be.a('string');
+      });
+
+      pm.test("Person display is not empty", function () {
+          const response = pm.response.json();
+          pm.expect(response.person.display).to.exist;
+          pm.expect(response.person.display).to.not.be.empty;
+      });
+    language: text/javascript
+order: 3000

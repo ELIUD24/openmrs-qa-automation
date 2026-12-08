@@ -1,0 +1,35 @@
+$kind: http-request
+url: "{{baseUrl}}/ws/rest/v1/patientidentifiertype"
+method: GET
+auth:
+  type: basic
+  credentials:
+    username: "{{username}}"
+    password: "{{password}}"
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response time is less than 2000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+
+      pm.test("Response has a non-empty results array", function () {
+          const json = pm.response.json();
+          pm.expect(json).to.have.property("results").that.is.an("array").and.has.length.of.at.least(1);
+      });
+
+      pm.test("Each result has a uuid and a name/display", function () {
+          const json = pm.response.json();
+          json.results.forEach(function (item) {
+              pm.expect(item).to.have.property("uuid").that.is.a("string").and.not.empty;
+              // The default representation returns 'display'; the full representation returns 'name'
+              pm.expect(item.name || item.display, "name or display").to.be.a("string").and.not.empty;
+          });
+      });
+    language: text/javascript
+examples: ./.resources/Identifier types.resources/examples
+order: 5000

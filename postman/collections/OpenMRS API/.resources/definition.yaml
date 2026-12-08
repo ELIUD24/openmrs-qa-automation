@@ -1,9 +1,4 @@
 $kind: collection
-name: OpenMRS API
-auth:
-  type: basic
-  credentials:
-    - key: username
-      value: '{{vault:username}}'
-    - key: password
-      value: '{{vault:password}}'
+description: ""
+variables:
+  patientUuid: ""

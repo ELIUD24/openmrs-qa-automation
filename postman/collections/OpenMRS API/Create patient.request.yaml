@@ -1,0 +1,76 @@
+$kind: http-request
+url: "{{baseUrl}}/ws/rest/v1/patient"
+method: POST
+body:
+  type: json
+  content: |
+    {
+        "person": {
+            "names": [
+                {
+                    "givenName": "Test",
+                    "familyName": "Doe"
+                }
+            ],
+            "gender": "M",
+            "birthdate": "1985-05-15",
+            "addresses": [
+                {
+                    "address1": "123 Main St",
+                    "address2": "Apt 4B"
+                }
+            ]
+        },
+        "identifiers": [
+            {
+                "identifier": "{{openmrsId}}",
+                "identifierType": "05a29f94-c0ed-11e2-94be-8c13b969e334",
+                "location": "44c3efb0-2583-4c80-a79e-1f756a03c0a1",
+                "preferred": true
+            }
+        ]
+    }
+auth:
+  type: basic
+  credentials:
+    username: "{{username}}"
+    password: "{{password}}"
+scripts:
+  - type: beforeRequest
+    code: |
+      // Generate an OpenMRS ID valid for LuhnMod30IdentifierValidator (no dash, 6 base chars + 1 check char)
+      const CHARS = '0123456789ACDEFGHJKLMNPRTUVWXY';
+      const N = CHARS.length; // 30
+
+      function luhnMod30CheckChar(base) {
+          let factor = 2;
+          let sum = 0;
+          for (let i = base.length - 1; i >= 0; i--) {
+              const codePoint = CHARS.indexOf(base[i]);
+              let addend = factor * codePoint;
+              factor = (factor === 2) ? 1 : 2;
+              addend = Math.floor(addend / N) + (addend % N);
+              sum += addend;
+          }
+          const remainder = sum % N;
+          return CHARS[(N - remainder) % N];
+      }
+
+      let base = '';
+      for (let i = 0; i < 6; i++) {
+          base += CHARS[Math.floor(Math.random() * N)];
+      }
+
+      const openmrsId = base + luhnMod30CheckChar(base);
+      pm.environment.set('openmrsId', openmrsId);
+      console.log('Generated openmrsId:', openmrsId);
+    language: text/javascript
+  - type: afterResponse
+    code: |+
+      pm.test("Check if the patient UUID is returned", function () {  
+
+          pm.expect(pm.response.json().uuid).to.not.be.null;  
+      }); 
+
+    language: text/javascript
+order: 7000

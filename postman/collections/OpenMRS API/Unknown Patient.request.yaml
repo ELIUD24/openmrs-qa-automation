@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/ws/rest/v1/patient/00000000-0000-0000-0000-000000000000"
+method: GET
+auth:
+  type: basic
+  credentials:
+    username: "{{username}}"
+    password: "{{password}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Unknown patient returns 404", () => {
+        pm.response.to.have.status(404);
+      });
+    language: text/javascript
+order: 8000
