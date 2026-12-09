@@ -8,3 +8,5 @@ values:
     secret: true
   - key: openmrsId
     value: ''
+  - key: PASS
+    secret: true

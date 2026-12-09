@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/ws/rest/v1/patient/"
+method: GET
+auth:
+  type: basic
+  credentials:
+    username: "{{username}}"
+    password: "{{password}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 400", () => {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Response has error object", () => {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property("error");
+          pm.expect(jsonData.error).to.have.property("message");
+      });
+
+      pm.test("Response time is reasonable", () => {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+    language: text/javascript
+order: 13000
