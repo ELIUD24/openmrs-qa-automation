@@ -1,4 +1,22 @@
 $kind: http-request
 url: "{{baseUrl}}/ws/fhir2/R4/Patient/{{patientUuid}}"
 method: GET
+auth:
+  type: basic
+  credentials:
+    username: "{{username}}"
+    password: "{{password}}"
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Status code is 200", () => {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Resource type is Patient", () => {
+          pm.expect(pm.response.json().resourceType).to.equal("Patient");
+      });
+      pm.test("Patient id matches requested uuid", () => {
+          pm.expect(pm.response.json().id).to.equal(pm.collectionVariables.get("patientUuid"));
+      });
+    language: text/javascript
 order: 11000
