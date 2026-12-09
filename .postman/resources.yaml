@@ -2,14 +2,13 @@
 workspace:
   id: c4d1e6b3-a270-4277-bd9c-12fca25ca403
 
-# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
-
+# Map local workspace resources to their corresponding Postman Cloud objects.
 cloudResources:
   collections:
     ../postman/collections/OpenMRS API: 6a1e84c7-471b-4f1b-84f8-3e9db798c798
-    ../OpenMRS API: 60155541-ba0e333f-2a42-4ba6-bece-0a629daa3a2d
 
 localResources:
   collections:
-    - ../OpenMRS API
-  environments: []
+    - ../postman/collections/OpenMRS API
+  environments:
+    - ../postman/environments/Demo.environment.yaml
