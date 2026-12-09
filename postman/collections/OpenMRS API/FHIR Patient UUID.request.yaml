@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/ws/fhir2/R4/Patient/{{patientUuid}}"
+method: GET
+order: 11000
