@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/ws/rest/v1/patient//{{malformeduuid}}"
+method: GET
+auth:
+  type: basic
+  credentials:
+    username: "{{username}}"
+    password: "{{password}}"
+scripts:
+  - type: afterResponse
+    code: |+
+      pm.test("Status code is 400", () => {
+          pm.response.to.have.status(400);
+      });
+
+    language: text/javascript
+order: 14000
