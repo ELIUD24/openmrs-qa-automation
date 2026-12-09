@@ -20,7 +20,7 @@ This repository contains API and UI test automation for OpenMRS, a digital healt
 4. Select the **Demo** environment in the Postman environment dropdown.
 5. Set the environment values for `baseUrl`, `username`, and `password` before running the requests.
 
-Newman instructions will be added in Week 3.
+Newman instructions will be added .
 
 ## Folder structure
 
