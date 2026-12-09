@@ -1,8 +1,8 @@
 $kind: http-request
-url: "{{baseUrl}}/ws/fhir2/R4/Patient?name=Eliud"
+url: "{{baseUrl}}/ws/fhir2/R4/Patient?name=John"
 method: GET
 queryParams:
-  name: Eliud
+  name: John
 auth:
   type: basic
   credentials:
