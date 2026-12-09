@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/ws/fhir2/R4/metadata"
+method: GET
+order: 12000
