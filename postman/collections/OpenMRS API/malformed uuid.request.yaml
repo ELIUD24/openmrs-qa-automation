@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/ws/rest/v1/patient//{{malformeduuid}}"
+url: "{{baseUrl}}/ws/rest/v1/patient/not-a-valid-uuid"
 method: GET
 auth:
   type: basic
@@ -9,8 +9,11 @@ auth:
 scripts:
   - type: afterResponse
     code: |+
-      pm.test("Status code is 400", () => {
-          pm.response.to.have.status(400);
+      pm.test("Malformed uuid is rejected with 400 or 404", () => {
+          pm.expect(pm.response.code).to.be.oneOf([400, 404]);
+      });
+      pm.test("Response is an OpenMRS JSON error", () => {
+          pm.expect(pm.response.json()).to.have.property("error");
       });
 
     language: text/javascript

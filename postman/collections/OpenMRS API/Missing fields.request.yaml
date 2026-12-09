@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/ws/rest/v1/patient "
+url: "{{baseUrl}}/ws/rest/v1/patient"
 method: POST
 body:
   type: json

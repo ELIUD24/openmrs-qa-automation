@@ -1,4 +1,19 @@
 $kind: http-request
 url: "{{baseUrl}}/ws/fhir2/R4/metadata"
 method: GET
+auth:
+  type: basic
+  credentials:
+    username: "{{username}}"
+    password: "{{password}}"
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Status code is 200", () => {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Resource type is CapabilityStatement", () => {
+          pm.expect(pm.response.json().resourceType).to.equal("CapabilityStatement");
+      });
+    language: text/javascript
 order: 12000

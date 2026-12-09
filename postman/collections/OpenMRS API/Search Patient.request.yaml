@@ -1,10 +1,8 @@
 $kind: http-request
-url: "{{baseUrl}}/ws/rest/v1/patient?q=John &v=full"
+url: "{{baseUrl}}/ws/rest/v1/patient?q=John&v=full"
 method: GET
-headers:
-  "": ""
 queryParams:
-  q: "John "
+  q: John
   v: full
 auth:
   type: basic

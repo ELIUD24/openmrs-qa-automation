@@ -1,8 +1,8 @@
 $kind: http-request
-url: "{{baseUrl}}/ws/fhir2/R4/Patient?name=Eliud "
+url: "{{baseUrl}}/ws/fhir2/R4/Patient?name=Eliud"
 method: GET
 queryParams:
-  name: "Eliud "
+  name: Eliud
 auth:
   type: basic
   credentials:
@@ -22,6 +22,10 @@ scripts:
       pm.test("Resource type is Bundle", function () {
           const response = pm.response.json();
           pm.expect(response.resourceType).to.equal("Bundle");
+      });
+
+      pm.test("Search returns at least one match", function () {
+          pm.expect(pm.response.json().total).to.be.above(0);
       });
     language: text/javascript
 order: 4000
