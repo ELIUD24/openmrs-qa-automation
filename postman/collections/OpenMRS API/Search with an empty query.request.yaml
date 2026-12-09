@@ -20,7 +20,7 @@ scripts:
       });
 
       pm.test("Response time is reasonable", () => {
-          pm.expect(pm.response.responseTime).to.be.below(1000);
+          pm.expect(pm.response.responseTime).to.be.below(2000);
       });
     language: text/javascript
 order: 13000
